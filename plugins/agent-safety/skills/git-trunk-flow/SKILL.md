@@ -28,7 +28,14 @@ Checked: 2026-12. Applies to Git on any host. Branch-protection menus differ by 
 Force-push of any kind (including `--force-with-lease`; the one exception is rebasing your own unshared branch, and say so first), history rewrite of pushed commits, deleting a remote branch you did not create, changing branch protection, tagging a release, `git reset --hard` on a tree with uncommitted work.
 
 ## Red main
-You broke it: **revert first**, fix afterwards on a branch. A revert is one command and restores everyone. Someone else broke it: report, do not pile commits on top. Never skip, quarantine or delete a failing test to get green; never push an empty commit to re-trigger a pipeline.
+You broke it: allow one fix attempt of about ten minutes; not green by then, **revert first** and fix afterwards on a branch. A revert is one command and restores everyone. Someone else broke it: report, do not pile commits on top. Never skip, quarantine or delete a failing test to get green; never push an empty commit to re-trigger a pipeline.
+
+## Small steps
+- An urgent fix goes through the same gate as any change: a fast path that skips the tests is the riskiest route. Fix forward through the gate, or revert.
+- A refactor is its own small commit, never mixed with a behaviour change. A step done by hand twice gets automated before the third time.
+- Unfinished work stays off the live path behind a switch read at run time, with an owner and a removal task; main stays releasable.
+- A saved or wire format is an interface: add fields with defaults, ship the data change before the code that needs it, version the format, and test migrations on saved old states at full size.
+- Every temporary workaround (retry, skip, disable) gets a tracking entry with a removal date. Retry only the one nondeterministic call, with a cap and a log line, never a whole test.
 
 ## Secrets in history
 If a secret was committed, revoke and rotate it first, then clean history only with the human's yes. Removing the commit does not un-leak it.

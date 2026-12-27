@@ -1,6 +1,9 @@
 {
   "name": "delivery",
+  "version": "1.0.0",
   "description": "CI pipeline design and delivery practices",
-  "author": { "name": "TheUntale" },
+  "author": {
+    "name": "TheUntale"
+  },
   "license": "Apache-2.0"
 }

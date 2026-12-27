@@ -1,6 +1,9 @@
 {
   "name": "core-craft",
+  "version": "1.0.0",
   "description": "Agent working habits: verification before done, systematic debugging, documentation and runbooks, change review",
-  "author": { "name": "TheUntale" },
+  "author": {
+    "name": "TheUntale"
+  },
   "license": "Apache-2.0"
 }

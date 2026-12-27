@@ -27,6 +27,9 @@ CI host and runner kind (hosted or self-hosted), languages and test suites, curr
 8. **Cache and run only what changed.** Cache dependencies keyed on the lockfile hash. Skip heavy jobs for docs-only changes with path filters, and run tests for affected packages only, with the full suite on main or nightly. Never let a path filter skip a required check silently: a skipped required check can block or, worse, pass a merge; test this once on a throwaway branch.
 9. **Handle flaky tests as defects.** Count reruns. Quarantine only with an owner and a deadline written next to the test; never delete or skip a test to get green, never push an empty commit to retrigger.
 9b. Builds must not depend on what is installed on the machine: pin tools and dependencies. Cut a release only at the revision that last passed the full run, fix on the main line and cherry-pick into release branches, and let every binary report its revision and build time.
+9c. **Make gates gate.** A scanner or check step must fail the run on a finding: feed it a known-bad input once on a scratch branch and see it fail. A step that only reports is a report. `continue-on-error` needs a one-line reason beside it and a place where its result is read. Keep the commit stage under about 5 minutes (never over 10); an always-red or always-slow gate is a pipeline fault to fix before more work, and a slow suite gets its own scheduled job whose result someone reads.
+9d. **Build once, promote.** Build the release artifact once, keep it, and give that same file to every stage; a tag run reuses the artifact of the green main run. Only configuration differs between stages. A change to the pipeline definition must not release by itself.
+9e. **Clean workspaces.** Start every job from a clean workspace and add an always-run cleanup step; on a self-hosted runner nothing resets the directory for you. Rebuild a runner in an unknown state from its definition instead of debugging it by hand, and write setup scripts so a rerun after a failure is safe (idempotent). Cache dependencies and build output, never secrets.
 10. **Set timeouts and artifacts retention** on every job so a hung job cannot burn a runner for hours.
 11. **Mutating: apply the changes** on a branch, one concern per commit (security, speed, structure), and open the pipeline run for that branch.
 
@@ -40,6 +43,7 @@ Quote: new median duration against the old, the permission block of each job, th
 - `cancel-in-progress` on a deploy job leaves a half-applied release.
 - Secrets exposed through `pull_request_target` or by checking out untrusted code in a privileged job.
 - Matrix and parallel jobs overload a small runner pool and make everything slower.
+- A pipeline change with no back-out step written first, or a trial that publishes or deploys for real: make publish and deploy steps stubbable or dry-run on the scratch branch.
 - Required checks that never report because a path filter skipped the workflow.
 
 ## Human gate

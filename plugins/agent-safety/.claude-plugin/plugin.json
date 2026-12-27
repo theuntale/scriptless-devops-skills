@@ -1,6 +1,9 @@
 {
   "name": "agent-safety",
+  "version": "1.0.0",
   "description": "Make an agent safe on infrastructure work: change risk classes and human gates, safe scripting, trunk flow",
-  "author": { "name": "TheUntale" },
+  "author": {
+    "name": "TheUntale"
+  },
   "license": "Apache-2.0"
 }

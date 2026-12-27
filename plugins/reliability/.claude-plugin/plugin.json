@@ -1,6 +1,9 @@
 {
   "name": "reliability",
+  "version": "1.0.0",
   "description": "SLOs and error budgets, observability, incident response, blameless postmortems, backup and restore",
-  "author": { "name": "TheUntale" },
+  "author": {
+    "name": "TheUntale"
+  },
   "license": "Apache-2.0"
 }

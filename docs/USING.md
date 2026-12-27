@@ -7,6 +7,9 @@
 ```
 Packs: `core-craft`, `agent-safety`, `delivery`, `infra`, `reliability`, `security`, `cyber-defense`. A plugin loads all skills of its pack. The manifests are data: open `.claude-plugin/marketplace.json` and read it before you add the marketplace.
 
+### Pin a version
+Releases are git tags. To stay on one release, add the marketplace at its tag: `/plugin marketplace add theuntale/scriptless-devops-skills#v1.0.0`. Each plugin carries its release in `plugin.json` (`version`); a new copy reaches you only when that string changes, and you update with `/plugin marketplace update scriptless-devops-skills` or `claude plugin update <pack>@scriptless-devops-skills`. Checked: 2026-12 against the official Claude Code docs, "Host and maintain a marketplace". See [CHANGELOG.md](../CHANGELOG.md).
+
 ## Sharing across projects and tools
 See [SHARING.md](SHARING.md): a table of ways (marketplace, synced copies, submodule, shared folder, organisation settings, `AGENTS.md` index) and the skills folders of Claude Code, Codex, Copilot, Gemini CLI and Windsurf.
 

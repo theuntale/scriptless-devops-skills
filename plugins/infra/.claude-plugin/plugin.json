@@ -1,6 +1,9 @@
 {
   "name": "infra",
+  "version": "1.0.0",
   "description": "Linux triage, Terraform, containers and Kubernetes operations",
-  "author": { "name": "TheUntale" },
+  "author": {
+    "name": "TheUntale"
+  },
   "license": "Apache-2.0"
 }
