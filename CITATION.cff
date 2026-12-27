@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these skills, please cite them as below."
+title: "scriptless-devops-skills"
+abstract: "DevOps, SRE and security skills for AI agents. No scripts, nothing to trust blindly."
+authors:
+  - family-names: "Zhloba"
+    given-names: "Anatolii"
+    alias: "TheUntale"
+repository-code: "https://github.com/theuntale/scriptless-devops-skills"
+license: Apache-2.0

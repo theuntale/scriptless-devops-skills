@@ -1,0 +1,6 @@
+{
+  "name": "cyber-defense",
+  "description": "OS hardening, endpoint and account security, phishing and takeover defense (defensive, own assets)",
+  "author": { "name": "TheUntale" },
+  "license": "Apache-2.0"
+}

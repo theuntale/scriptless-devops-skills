@@ -1,0 +1,6 @@
+{
+  "name": "infra",
+  "description": "Linux triage, Terraform, containers and Kubernetes operations",
+  "author": { "name": "TheUntale" },
+  "license": "Apache-2.0"
+}

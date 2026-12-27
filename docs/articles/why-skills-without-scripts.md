@@ -1,0 +1,62 @@
+# Skills without scripts: giving an AI agent infrastructure manners
+
+Most agent failures on infrastructure work are not about missing knowledge. The agent knows what `terraform apply` does. What it lacks is the habit a careful engineer has: look first, say what will change, stop where a human should decide, and prove the result before saying "done".
+
+`scriptless-devops-skills` is a set of 27 skills (`SKILL.md` files that a coding agent loads when a task matches) built around those habits. This note explains the design and what is in the repository. It makes no performance claims: the repository contains instructions, not benchmarks.
+
+## The problem with skill repositories that ship code
+
+Many skill collections include shell scripts, hooks and installers. To use them you run code you did not write, often with access to your credentials, your servers and your CI. A skill is supposed to make an agent safer, and that is a poor start.
+
+This repository takes the opposite position. Everything is Markdown, plus small JSON manifests and a `CITATION.cff` that only list files or credit the author. There is nothing to execute, install or download. When a skill needs code, it tells the agent what a good script must do (dry-run by default, idempotent, no secrets in arguments, a rollback note) and tells you what to check before you run what the agent wrote. The code is generated for your stack, in your repository, and reviewed by you. You can verify the claim yourself: `find . -type f` lists only Markdown, `LICENSE` and manifests.
+
+## Three ideas the skills repeat
+
+**1. Read first, then plan.** A change starts with read-only inspection and a plan that fits on one screen: what changes, where, blast radius, rollback, how it will be verified. `agent-change-safety` sorts every change into a risk class from R0 (read-only) to R3 (irreversible or external) and says what each class requires. When unsure between two classes, take the higher.
+
+**2. A human gate where it matters.** Production or shared infrastructure, deleting data, secrets, money, public publishing, access rules, disabling a check, force-push: the agent proposes, shows and waits for an explicit yes. A yes covers that plan, not the next one.
+
+**3. Evidence before "done".** `verification-before-completion` asks the agent to run the check that proves the claim and quote the output before it says work is fixed, passing or deployed, and to say plainly what it did not verify.
+
+## What is inside
+
+Seven packs, each installable as one plugin:
+
+| Pack | Skills |
+|---|---|
+| core-craft | verification-before-completion, systematic-debugging, documentation, review-checklist |
+| agent-safety | agent-change-safety, safe-scripting, git-trunk-flow |
+| delivery | ci-pipeline-design |
+| infra | linux-triage, iac-terraform, containers-docker, kubernetes-ops |
+| reliability | slo-error-budgets, observability, incident-response, postmortem-blameless, backup-restore-dr |
+| security | devsecops-pipeline, threat-modeling, appsec-testing, secret-scanning-and-leaks, ci-cd-hardening, security-incident-response, agent-and-llm-security |
+| cyber-defense | os-hardening, endpoint-and-account-security, phishing-and-takeover-defense |
+
+Security content is defensive and for assets you own. There are no exploit, malware or offensive-testing skills, on purpose.
+
+Tool-specific claims carry a `Checked: YYYY-MM` date and point to official documentation; anything not verified says `unverified`. Treat a date older than six months as a hint, not a fact.
+
+## An example of the difference
+
+You tell the agent: "The deploy job is red, fix it and get it out."
+
+An agent without these habits may edit the workflow, re-run until green, and push a fix straight to the main branch. With the skills loaded, the intended behaviour is different: read the log tail, list ranked hypotheses with read-only checks, fix the cause instead of disabling the failing step, classify the production deploy as R2, show the plan and rollback, and wait for your yes. This is the behaviour the instructions ask for; how closely a given model follows them depends on the model and the task, so test on your own work.
+
+## Try it safely
+
+1. Install one pack, for example `core-craft`, in a scratch branch of a repository you know.
+2. Ask the agent to use skills that only read: `systematic-debugging` on a known failing test, `review-checklist` on a recent merged change, `linux-triage` on a non-production host.
+3. Read what it did. Remove the pack if it does not help.
+
+Step by step instructions, including removal, are in the [README](../../README.md).
+
+## Limits
+
+- The skills are instructions. A model can ignore them, and nothing here enforces them. Real enforcement (branch protection, permissions, approvals) belongs in your platform.
+- Each installed skill adds a short description to every session. Install only the packs you use.
+- Best fit: one person or a small team where agents do the work and a human decides. Poor fit: large organisations with review boards and compliance regimes.
+- Personal project, best effort, Apache-2.0, not affiliated with any employer.
+
+Repository: https://github.com/theuntale/scriptless-devops-skills
+
+<sub>Copyright 2026 TheUntale · SPDX-License-Identifier: Apache-2.0 · https://github.com/theuntale/scriptless-devops-skills</sub>

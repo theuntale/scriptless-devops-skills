@@ -1,0 +1,6 @@
+{
+  "name": "core-craft",
+  "description": "Agent working habits: verification before done, systematic debugging, documentation and runbooks, change review",
+  "author": { "name": "TheUntale" },
+  "license": "Apache-2.0"
+}

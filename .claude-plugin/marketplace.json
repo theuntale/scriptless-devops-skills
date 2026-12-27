@@ -1,0 +1,44 @@
+{
+  "name": "scriptless-devops-skills",
+  "owner": {
+    "name": "TheUntale"
+  },
+  "description": "DevOps, SRE and security skills for AI agents. No scripts, nothing to trust blindly.",
+  "plugins": [
+    {
+      "name": "core-craft",
+      "source": "./plugins/core-craft",
+      "description": "Verification before done, systematic debugging, documentation and runbooks, change review"
+    },
+    {
+      "name": "agent-safety",
+      "source": "./plugins/agent-safety",
+      "description": "Change risk classes and human gates, safe scripting, trunk flow"
+    },
+    {
+      "name": "delivery",
+      "source": "./plugins/delivery",
+      "description": "CI pipeline design and delivery practices"
+    },
+    {
+      "name": "infra",
+      "source": "./plugins/infra",
+      "description": "Linux triage, Terraform, containers and Kubernetes operations"
+    },
+    {
+      "name": "reliability",
+      "source": "./plugins/reliability",
+      "description": "SLOs and error budgets, observability, incident response, blameless postmortems, backup and restore"
+    },
+    {
+      "name": "security",
+      "source": "./plugins/security",
+      "description": "DevSecOps and application security: pipeline checks, threat modeling, appsec testing, secret leaks, CI/CD hardening, incident response, agent and LLM security"
+    },
+    {
+      "name": "cyber-defense",
+      "source": "./plugins/cyber-defense",
+      "description": "OS hardening, endpoint and account security, phishing and takeover defense (defensive, own assets)"
+    }
+  ]
+}
