@@ -1,12 +1,12 @@
-# Skills without scripts: giving an AI agent infrastructure manners
+# Skills without scripts: infrastructure habits for AI agents
 
-Most agent failures on infrastructure work are not about missing knowledge. The agent knows what `terraform apply` does. What it lacks is the habit a careful engineer has: look first, say what will change, stop where a human should decide, and prove the result before saying "done".
+An agent already knows what `terraform apply` does. On infrastructure work it more often fails by skipping the habits of a careful engineer: look first, say what will change, stop where a human should decide, and prove the result before saying "done".
 
 `scriptless-devops-skills` is a set of 27 skills (`SKILL.md` files that a coding agent loads when a task matches) built around those habits. This note explains the design and what is in the repository. It makes no performance claims: the repository contains instructions, not benchmarks.
 
 ## The problem with skill repositories that ship code
 
-Many skill collections include shell scripts, hooks and installers. To use them you run code you did not write, often with access to your credentials, your servers and your CI. A skill is supposed to make an agent safer, and that is a poor start.
+Many skill collections include shell scripts, hooks and installers. To use them you run code you did not write, often with access to your credentials, your servers and your CI. A skill is meant to make an agent safer, and asking for blind trust works against that.
 
 This repository takes the opposite position. Everything is Markdown, plus small JSON manifests and a `CITATION.cff` that only list files or credit the author. There is nothing to execute, install or download. When a skill needs code, it tells the agent what a good script must do (dry-run by default, idempotent, no secrets in arguments, a rollback note) and tells you what to check before you run what the agent wrote. The code is generated for your stack, in your repository, and reviewed by you. You can verify the claim yourself: `find . -type f` lists only Markdown, `LICENSE` and manifests.
 

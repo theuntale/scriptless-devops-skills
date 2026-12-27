@@ -2,13 +2,13 @@
 
 **DevOps, SRE and security skills for AI agents. No scripts, nothing to trust blindly.**
 
-A set of skills (`SKILL.md` files that a coding agent loads when a task matches) that make an agent careful and competent at infrastructure work: pipelines, servers, reliability, security. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is nothing to execute, install or download.** You can read the whole repo in an evening, then decide.
+A set of skills (`SKILL.md` files that a coding agent loads when a task matches) that give an agent the habits of a careful infrastructure engineer for pipelines, servers, reliability and security. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is nothing to execute, install or download.** You can read the whole repo in an evening, then decide.
 
 > Created by [Anatolii Zhloba](https://github.com/theuntale) ([LinkedIn](https://www.linkedin.com/in/theuntale)). Personal project, best effort, Apache-2.0. Not affiliated with any employer. Defensive security only.
 
 ## Why no scripts
 
-Skill repos that ship shell scripts, hooks and installers ask you to trust code you did not write and may not read. Here, a skill tells your AI *what a good script must do* (dry-run by default, idempotent, no secrets in arguments, rollback note), and lists what you check before you run what it wrote. The code is generated for your stack, in your repo, and reviewed by you. Check it yourself: `find . -type f` shows only `.md`, `LICENSE`, `CITATION.cff` and `.json` manifests.
+Skill repos that ship shell scripts, hooks and installers ask you to run code you did not write and may not read. Here, a skill tells your AI *what a good script must do* (dry-run by default, idempotent, no secrets in arguments, rollback note), and lists what you check before you run what it wrote. The code is generated for your stack, in your repo, and reviewed by you. Check it yourself: `find . -type f` shows only `.md`, `LICENSE`, `CITATION.cff` and `.json` manifests.
 
 ## Try it on an existing repository (and remove it)
 
