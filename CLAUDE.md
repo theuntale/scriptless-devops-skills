@@ -17,7 +17,7 @@ Docs-only repository of agent skills for DevOps, SRE, platform and defensive sec
 ## Flow
 One skill per change. Draft from `docs/SKILL-TEMPLATE.md`, then: (1) blind `judge` pass against the rubric in `docs/AUTHORING.md`; (2) fresh-session test on a toy scenario; (3) the private-terms and no-scripts review listed in `docs/AUTHORING.md`, done by reading. Commit as `docs(<skill>): ...`.
 
-Git: commit straight to `main`, small commits, rebase, never force-push. Author and committer must be a noreply address; check `git log -1 --format='%ae %ce'` before every push. Do not merge pull requests through the GitHub web interface (it uses the account's personal email); push noreply commits instead.
+Git: commit straight to `main`, small commits, rebase, never force-push. Author and committer must be a noreply address; check `git log -1 --format='%ae %ce'` before every push. Do not merge pull requests through the GitHub web interface; push noreply commits instead.
 
 ## Agents
 `explore` (Haiku, read-only) and `judge` (Sonnet, blind, one call per thread). Writing is done in the main session on Sonnet. Subagents never commit or push. No new agent without the maintainer's approval.

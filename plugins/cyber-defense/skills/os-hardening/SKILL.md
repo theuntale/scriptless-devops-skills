@@ -13,7 +13,7 @@ Checked: 2026-12. Linux commands assume systemd and OpenSSH (service is `ssh` on
 ## Purpose and boundaries
 Reduce attack surface and make compromise visible, without locking yourself out. Own machines, with authorization. Not a compliance audit.
 
-Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; see docs/SAFETY.md. Steps marked R2 or R3 are mutating.
+Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; R2 needs a plan, a rollback and the human's yes on shared or production systems, R3 the human's yes first, every time. Steps marked R2 or R3 are mutating.
 
 ## Inputs to ask for
 OS and version, role (server, runner, workstation), how you log in (console, SSH, RDP), whether it is remote-only, backup and snapshot state, who else uses it.
@@ -24,7 +24,7 @@ OS and version, role (server, runner, workstation), how you log in (console, SSH
 3. **Patching.** Turn on automatic security updates (Linux: the distribution's unattended-upgrade mechanism; Windows: Windows Update with active hours). Reboot policy decided. Mark: mutating, R2.
 4. **Remove exposure.** For each listener from step 1 decide: needed, bind to localhost, or disable the service. Remove unused packages, accounts and shares. Mutating, one service at a time.
 5. **Accounts.** Personal accounts, no shared logins; admin only for named people; no routine work as root or Administrator; disable or remove stale accounts; strong unique passwords in a manager. Windows: a standard user for daily work; Linux: sudo with logging, root login disabled.
-6. **SSH (Linux).** Keys only: `PasswordAuthentication no`, `PermitRootLogin no`, limit users with `AllowUsers` or groups. Check `/etc/ssh/sshd_config.d/*.conf`: drop-ins can override your edit (first value wins). Validate before reload: `sudo sshd -t`, then reload the service and test a NEW session before closing the old one, then confirm the effective values with `sudo sshd -T`. Never expose SSH on the open internet if a VPN or bastion is possible; if you must, add rate limiting and alerts.
+6. **SSH (Linux).** Keys only: `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitRootLogin no`, limit users with `AllowUsers` or groups. Check `/etc/ssh/sshd_config.d/*.conf`: drop-ins can override your edit (first value wins). Validate before reload: `sudo sshd -t`, then reload the service and test a NEW session before closing the old one, then confirm the effective values with `sudo sshd -T`. Never expose SSH on the open internet if a VPN or bastion is possible; if you must, add rate limiting and alerts.
 7. **Firewall, default deny inbound.** Allow only the listeners you decided to keep, scoped to source networks (Linux: ufw, nftables or firewalld; Windows Defender Firewall, all profiles on). Allow SSH or RDP from your address before enabling the firewall. ufw has no auto-revert: keep console access or a second session, or schedule a manual disable via the host's own scheduler.
 8. **Disk encryption.** Laptops and anything portable: BitLocker (Windows) or LUKS (Linux) on, recovery key stored offline or in the manager, not on the same disk. Servers in locked rooms: decide and record.
 9. **Logging.** Keep authentication, sudo and service logs with sane retention and forward them off-host where possible; Windows: audit logon, account management, process creation as the benchmark lists; Linux: enable auditd with a baseline ruleset if you need file or exec audit. Sync time (NTP).

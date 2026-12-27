@@ -25,7 +25,7 @@ Checked: 2026-12. Applies to Git on any host. Branch-protection menus differ by 
 4. Push. Then look at the pipeline for that commit once; do not poll in a loop.
 
 ## Never without a human yes
-Force-push of any kind (including `--force-with-lease`; the one exception is rebasing your own unshared branch, and say so first), history rewrite of pushed commits, deleting a remote branch you did not create, changing branch protection, tagging a release, `git reset --hard` on a tree with uncommitted work.
+Force-push of any kind (including `--force-with-lease`, also on your own branch), history rewrite of pushed commits, deleting a remote branch you did not create, changing branch protection, tagging a release, `git reset --hard` on a tree with uncommitted work.
 
 ## Red main
 You broke it: allow one fix attempt of about ten minutes; not green by then, **revert first** and fix afterwards on a branch. A revert is one command and restores everyone. Someone else broke it: report, do not pile commits on top. Never skip, quarantine or delete a failing test to get green; never push an empty commit to re-trigger a pipeline.

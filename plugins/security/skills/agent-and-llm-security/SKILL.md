@@ -13,7 +13,7 @@ Checked: 2026-12. Risk names follow OWASP Top 10 for LLM Applications 2025 (LLM0
 ## Purpose and boundaries
 Make an agent that reads untrusted text unable to do serious harm even when fooled. Assume injection will sometimes succeed; limit what it can then do. Own agents and systems only.
 
-Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; see docs/SAFETY.md. Steps marked R2 or R3 are mutating.
+Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; R2 needs a plan, a rollback and the human's yes on shared or production systems, R3 the human's yes first, every time. Steps marked R2 or R3 are mutating.
 
 ## Inputs to ask for
 Which tools, MCP servers and credentials the agent has; what untrusted content it reads (issues, PRs, web, mail, files, tool output); what it can write, send or spend; where it runs.

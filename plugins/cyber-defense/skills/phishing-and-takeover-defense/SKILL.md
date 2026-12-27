@@ -13,7 +13,7 @@ Checked: 2026-12. Email authentication per the SPF, DKIM and DMARC standards (SP
 ## Purpose and boundaries
 Stop the click, shrink the damage when it happens, recover accounts you own. Defensive only: no phishing simulations against people who did not agree, no credential testing.
 
-Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; see docs/SAFETY.md. Steps marked R2 or R3 are mutating. DNS and account changes are R2-R3, done by the human.
+Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; R2 needs a plan, a rollback and the human's yes on shared or production systems, R3 the human's yes first, every time. Steps marked R2 or R3 are mutating. DNS and account changes are R2-R3, done by the human.
 
 ## Inputs to ask for
 The suspicious message (headers, not only body) or the symptom (unknown login, changed settings, lost access); which account or domain; MFA type; who has admin rights.
@@ -33,11 +33,11 @@ The suspicious message (headers, not only body) or the symptom (unknown login, c
 9. Domain basics: registrar account with MFA tier-0 treatment, registrar lock on, auto-renew with a valid card, DNSSEC where supported, CAA record optional.
 
 ### C. Suspected takeover (account, channel or domain)
-10. **If malware on the device is possible, do step 12 first or use a different clean device;** a new password typed on an infected machine is stolen again. Then act on the strongest control you still have.** From a clean device: sign in at the real address, change the password, sign out all sessions and revoke connected apps and tokens (session cookies stolen by malware survive a password change unless sessions are ended), review recovery email and phone, MFA devices, forwarding rules, delegates and API keys. Human gate, at the service.
+10. **Capture evidence first, quickly, before any change** (message headers, login history, forwarding rules, screenshots of the current state); changing passwords or removing rules destroys it. **If malware on the device is possible, do step 12 first or use a different clean device;** a new password typed on an infected machine is stolen again. Then act on the strongest control you still have. From a clean device: sign in at the real address, change the password, sign out all sessions and revoke connected apps and tokens (session cookies stolen by malware survive a password change unless sessions are ended), review recovery email and phone, MFA devices, forwarding rules, delegates and API keys. Human gate, at the service.
 11. **If locked out:** use the platform's official account-recovery or channel-recovery form from a known device and network; collect proof of ownership (original email, purchase records, upload history). Beware "recovery helpers" who contact you first: they are scams.
 12. **Clean the device** that was used before trusting a new password: update, run a full scan with the OS protection, remove unknown extensions and software; if in doubt, reinstall.
 13. **Registrar or DNS hijack:** contact the registrar through its official channel, lock the domain, review DNS records and MX, rotate any secret that email or DNS could reset.
-14. **Save evidence first** (message headers, login history, forwarding rules, screenshots of changes), then **contain the damage:** warn followers or customers on a different channel with facts only; remove malicious posts, links, forwarding rules; rotate tokens that the account could reach. Escalate: money sent means bank and police at once; customer or personal data exposed or malware confirmed means follow security-incident-response for evidence and order.
+14. **Save the remaining evidence** (step 10 came first), then **contain the damage:** warn followers or customers on a different channel with facts only; remove malicious posts, links, forwarding rules; rotate tokens that the account could reach. Escalate: money sent means bank and police at once; customer or personal data exposed or malware confirmed means follow security-incident-response for evidence and order.
 15. **After:** MFA upgrade (keys), recovery review, backups of channel assets, list of who can do what.
 
 ## Verify

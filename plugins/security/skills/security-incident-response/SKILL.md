@@ -13,7 +13,7 @@ Checked: 2026-12. Lifecycle follows NIST SP 800-61 Rev. 3 (April 2025), which ma
 ## Purpose and boundaries
 Limit damage, keep evidence, restore trust, tell the right people. Own assets, with authorization. No hack-back, no probing of the suspected attacker's systems. Escalate to a professional or the authorities when: personal data or customers are affected, cloud admin or root keys were exposed, ransomware or data destruction is seen, or scope is still unknown after a few hours of work.
 
-Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; see docs/SAFETY.md. Steps marked R2 or R3 are mutating.
+Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; R2 needs a plan, a rollback and the human's yes on shared or production systems, R3 the human's yes first, every time. Steps marked R2 or R3 are mutating.
 
 ## Evidence first, then contain: choose by what is happening
 Quiet investigation fits only when nothing is being damaged and someone able to investigate is there: finish understanding before correcting, and do not eject the attacker early, because they watch your moves. If a credential has leaked, the attacker is active or damage is in progress, waiting costs more: save what can be saved quickly (logs, a disk or VM snapshot), then contain by revoking the credential or isolating the host from the network, without wiping or rebooting it. The human decides, knowing it is a race. In the quiet case:

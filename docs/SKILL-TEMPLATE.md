@@ -34,3 +34,7 @@ N. <Mutating step, marked, after a dry-run or plan, never chained with `;`.>
 "<A prompt the user can paste so that their AI writes the script, config or document, with required properties: dry-run, idempotent, no secrets in arguments, rollback. Ends with 'Do not run it.' when code is produced.>"
 
 <!-- Optional: `Further reading` with links to official tool documentation only. -->
+
+<!-- When you copy this template into a SKILL.md, delete the footer line below: SKILL.md files carry none. -->
+
+<sub>Copyright 2026 TheUntale · SPDX-License-Identifier: Apache-2.0 · https://github.com/theuntale/scriptless-devops-skills</sub>

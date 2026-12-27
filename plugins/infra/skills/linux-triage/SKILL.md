@@ -26,7 +26,7 @@ Symptom and start time, what changed recently (deploy, update, new load), whethe
    - Network: `ss -s`, `ss -tulpn`, `ip -s link` (errors, drops), `ping` and `dig` to a known target.
 3. **Find the top consumer.** `ps aux --sort=-%mem | head`, `ps aux --sort=-%cpu | head`, and for disk `du -xh --max-depth=1 /var | sort -h | tail`. Deleted-but-open files: `lsof +L1` (space not freed until the process closes them).
 4. **If a service fails.** `systemctl status <unit> --no-pager`, `journalctl -u <unit> --since "30 min ago" --no-pager | tail -100`, `systemctl list-units --failed`. Read the first error, not the last.
-5. **Go deeper only if needed.** `strace -p <pid> -f -tt -T` briefly (it slows the process: ask first on production), `perf top` or `perf record` for CPU hot spots, `ls -l /proc/<pid>/fd | wc -l` against `ulimit -n` for file descriptor exhaustion.
+5. **Go deeper only if needed.** `strace -p <pid> -f -tt -T` briefly (it slows the process: ask first on production), `perf top` or `perf record` for CPU hot spots, `ls -l /proc/<pid>/fd | wc -l` against the `Max open files` line of `/proc/<pid>/limits` for file descriptor exhaustion (`ulimit -n` shows only your own shell's limit).
 6. **State the hypothesis with its evidence,** then the smallest fix. Mutating fixes (mark them): restart a service, clear logs, grow a disk, change a limit, kill a process. Each comes after step 1-5 are recorded, one at a time, never chained with `;`.
 
 Stop if the host is production and the next command is intrusive (`strace`, `perf`) without a yes.

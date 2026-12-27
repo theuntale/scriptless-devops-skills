@@ -13,7 +13,7 @@ Checked: 2026-12. Tool-independent; menu names vary by OS version. Phishing-resi
 ## Purpose and boundaries
 One person, several accounts that matter (code host, cloud, email, video or social channels, domain registrar, bank). Goal: one stolen password, one lost laptop or one phishing click does not become a takeover. Own devices and accounts only.
 
-Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; see docs/SAFETY.md. Steps marked R2 or R3 are mutating. Account and device changes below are R2-R3 and done by the human.
+Risk labels: R0 read-only, R1 reversible locally, R2 reversible with effort, R3 irreversible or external; R2 needs a plan, a rollback and the human's yes on shared or production systems, R3 the human's yes first, every time. Steps marked R2 or R3 are mutating. Account and device changes below are R2-R3 and done by the human.
 
 ## Inputs to ask for
 Devices and OS versions; list of accounts ranked by damage if lost; current MFA per account; where recovery codes and backups live; who else has access.

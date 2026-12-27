@@ -32,7 +32,7 @@ Language and build tool, where the image runs, registry, whether it needs root o
 Stop if the image will be pushed to a shared registry and nobody approved it.
 
 ## Verify
-`docker image ls` shows the expected size drop; `docker run --rm <image> id` shows a non-root user; `docker history --no-trunc <image>` shows no secret string (check by searching the output for the secret's name); `docker inspect` shows healthy status; stop returns within the grace period.
+`docker image ls` shows the expected size drop; `docker run --rm <image> id` shows a non-root user; `docker history --no-trunc <image>` shows no secret in build arguments or commands (it does not show files copied into layers: scan the image with a secret scanner as well); `docker inspect` shows healthy status; stop returns within the grace period.
 
 ## Failure modes
 - Floating `latest` tag: a rebuild or a pull silently changes what runs.

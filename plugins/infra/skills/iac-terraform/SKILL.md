@@ -8,7 +8,7 @@ metadata:
 
 # Infrastructure as code with Terraform / OpenTofu
 
-Checked: 2026-12. Terraform CLI docs (`force-unlock` command page: takes a LOCK_ID, `-force` skips the confirmation, does not modify infrastructure; `plan` command page: `-out`, `-detailed-exitcode`, `-refresh-only`, `-target`, `-lock-timeout`; refactoring page: `moved { from = ... to = ... }` blocks); OpenTofu keeps the same workflow with the `tofu` command: check its docs for any difference in a version you use.
+Checked: 2026-12. Terraform CLI docs (`force-unlock` command page: takes a LOCK_ID, `-force` skips the confirmation, does not modify infrastructure; `plan` command page: `-out`, `-detailed-exitcode`, `-refresh-only`, `-target`, `-lock-timeout`; refactoring page: `moved` blocks with `from` and `to` on separate lines); OpenTofu keeps the same workflow with the `tofu` command: check its docs for any difference in a version you use.
 
 ## Purpose and boundaries
 Make every infrastructure change reviewable, repeatable and reversible. Out of scope: designing the cloud architecture, provider-specific resource tuning.
@@ -34,7 +34,14 @@ Stop if the backend or workspace is not the one the human named, or the plan can
 
 ## Failure modes
 - Stale saved plan applied after the state changed: Terraform rejects it; re-plan, do not force.
-- A rename in config is read as destroy and create: use a `moved` block (`moved { from = aws_s3_bucket.old, to = aws_s3_bucket.new }`, kept in the code) or a state move (backup the state first), then plan again and expect zero destroys.
+- A rename in config is read as destroy and create: use a `moved` block (kept in the code):
+  ```hcl
+  moved {
+    from = aws_s3_bucket.old
+    to   = aws_s3_bucket.new
+  }
+  ```
+  or a state move (backup the state first), then plan again and expect zero destroys.
 - Secrets in variables end up in state and plan output.
 - Provider upgrade changes behaviour silently: read the plan after every version bump.
 - `-target` used routinely hides dependency problems; use it only for recovery and say so.

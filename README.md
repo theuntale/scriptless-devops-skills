@@ -2,20 +2,20 @@
 
 **DevOps, SRE and security skills for AI agents. No scripts, nothing to trust blindly.**
 
-A set of skills (`SKILL.md` files that a coding agent loads when a task matches) that give an agent the habits of a careful infrastructure engineer for pipelines, servers, reliability and security. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is nothing to execute, install or download.** You can read the whole repo in an evening, then decide.
+A set of skills (`SKILL.md` files that a coding agent loads when a task matches) that give an agent the habits of a careful infrastructure engineer for pipelines, servers, reliability and security. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is no script to run: the repository contains nothing executable.** Installing it as a plugin only copies these text files. You can read the whole repo in an evening, then decide.
 
 > Created by [Anatolii Zhloba](https://github.com/theuntale) ([LinkedIn](https://www.linkedin.com/in/theuntale)). Personal project, best effort, Apache-2.0. Not affiliated with any employer. Defensive security only.
 
 ## Why no scripts
 
-Skill repos that ship shell scripts, hooks and installers ask you to run code you did not write and may not read. Here, a skill tells your AI *what a good script must do* (dry-run by default, idempotent, no secrets in arguments, rollback note), and lists what you check before you run what it wrote. The code is generated for your stack, in your repo, and reviewed by you. Check it yourself: `find . -type f` shows only `.md`, `LICENSE`, `CITATION.cff` and `.json` manifests.
+Skill repos that ship shell scripts, hooks and installers ask you to run code you did not write and may not read. Here, a skill tells your AI *what a good script must do* (dry-run by default, idempotent, no secrets in arguments, rollback note), and lists what you check before you run what it wrote. The code is generated for your stack, in your repo, and reviewed by you. Check it yourself: `git ls-files` lists only `.md`, `LICENSE`, `CITATION.cff` and `.json` manifests (the `.git/` folder holds sample hooks that git itself creates; `find` would list them).
 
 ## Try it on an existing repository (and remove it)
 
-Nothing runs by itself, so trying it is low risk. Use a scratch branch.
+Nothing runs by itself, so trying it is low risk. A plugin installs for your user account and is active in every project you open, not only the current branch; to limit it to one repository, install with local scope (`claude plugin install core-craft@scriptless-devops-skills --scope local`, which keeps it in your own uncommitted settings for that repository), and remove it when you are done.
 
 1. **Install one pack**, `core-craft` (four skills, all about method): `/plugin marketplace add theuntale/scriptless-devops-skills`, then `/plugin install core-craft@scriptless-devops-skills`. Before that, open `.claude-plugin/marketplace.json` and read it; it is a list of files.
-2. **Try skills that only read.** Ask for `systematic-debugging` on a failing test you already know, `review-checklist` on a recent merged change, or (pack `infra`) `linux-triage` on a non-production host. None of these asks the agent to change anything.
+2. **Try skills that only read.** Ask for `systematic-debugging` on a failing test you already know, `review-checklist` on a recent merged change, or (pack `infra`) `linux-triage` on a non-production host. These are diagnosis and review tasks, but a skill can still lead the agent to propose a fix, so start with a prompt like "diagnose only, change nothing, report findings" and keep your agent's permission mode on ask-before-edit.
 3. **Then add `agent-safety`** if you want the risk classes and human gates before it touches CI or servers.
 4. **Remove it:** in your shell run `claude plugin uninstall core-craft@scriptless-devops-skills` (in a session, `/plugin uninstall` opens the plugin panel, where you pick **Uninstall**), then `claude plugin marketplace remove scriptless-devops-skills` (or `/plugin marketplace remove scriptless-devops-skills` in a session). Removing the marketplace can also uninstall plugins installed from it. If you copied folders instead, delete the copies you made. Checked: 2026-12 against the official Claude Code plugin docs.
 
@@ -31,6 +31,8 @@ You tell the agent: *"The deploy job is red, fix it and get it out."*
 | Disables the failing step "temporarily" | Never disables a check without your yes; fixes the cause and adds a guard |
 | Says "fixed, should work now" | Quotes the passing run for the pushed commit and says what it did not verify |
 | Applies the production deploy because you said "get it out" | Classifies the change R2, shows plan and rollback, waits for your explicit yes |
+
+This table describes the intended behaviour, not a measured result: there are no benchmarks yet.
 
 ## Install in a minute
 
