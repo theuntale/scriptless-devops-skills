@@ -8,7 +8,7 @@ metadata:
 
 # SLOs and error budgets
 
-Checked: 2026-12. Concepts are tool-independent. Burn-rate windows and multipliers below are the multiwindow starting values from https://sre.google/workbook/alerting-on-slos/ (Table 5-8, 99.9% SLO), read 2026-12; treat them as starting values to tune. Sloth, Pyrra and OpenSLO are optional generators: verify their current syntax in their own docs before use.
+Checked: 2026-12. Concepts are tool-independent. Burn-rate windows and multipliers below are common multiwindow starting values for a 99.9% SLO; treat them as values to tune. Sloth, Pyrra and OpenSLO are optional generators: verify their current syntax in their own docs before use.
 
 ## Purpose and boundaries
 Turn "it should be reliable" into a number the human can decide with. Out of scope: running an incident, building dashboards, capacity planning.
@@ -39,4 +39,4 @@ Recompute the SLI by hand for one past bad day. It must match the dashboard and 
 The human approves SLO values and the budget policy. Changing alerts that page people needs an explicit yes.
 
 ## Ask your AI
-"Write the query or rule file for the SLI above in <tool>, with the listed exclusions, a 30-day window and both burn-rate alert pairs. Deliver it as a file I review, with a sample dataset or unit test showing a known outage burns the budget. Idempotent, no secrets in arguments, no apply step. Do not run it."
+"Write the query or rule file for the SLI above in <tool>, with the listed exclusions, a 30-day window and the burn-rate alert pairs. Deliver it as a file I review, with a sample dataset or unit test showing a known outage burns the budget. Idempotent, no secrets in arguments, no apply step. Do not run it."

@@ -19,13 +19,13 @@ Checked: 2026-12. Applies to Git on any host. Branch-protection menus differ by 
 
 ## Before every push (read-only first)
 0. Commit your work in small commits first. On a rebase conflict: stop, report the files, do not guess a resolution.
-1. `git status` and `git diff --stat`: only the files you meant, no secrets, no build output, no large binaries.
+1. `git status`, `git fetch`, then `git log --stat origin/main..HEAD` (the commits you are about to push, not the uncommitted tree): only the files you meant, no build output, no large binaries. A file added and removed again inside that range still gets pushed: scan the range for secrets too, for example `gitleaks git --redact --log-opts="origin/main..HEAD"`, or say that you did not.
 2. Run the project's checks locally and read the result.
-3. `git fetch`, then rebase on the remote main and re-run the checks if anything came in.
-4. Push. Then look at the pipeline for that commit once; do not poll in a loop.
+3. `git fetch` again, then rebase on the remote main and re-run the checks if anything came in.
+4. Push. Push straight to main only when the project allows direct commits and its checks run on every push; otherwise push a branch and open a pull request. A push that deploys to production is a production change and needs a yes. Then look at the pipeline for that commit once; do not poll in a loop.
 
 ## Never without a human yes
-Force-push of any kind (including `--force-with-lease`, also on your own branch), history rewrite of pushed commits, deleting a remote branch you did not create, changing branch protection, tagging a release, `git reset --hard` on a tree with uncommitted work.
+Force-push or history rewrite of pushed commits: a yes every time, including `--force-with-lease` and your own branch; never on main, except to remove sensitive data after the credential is revoked. Also deleting a remote branch you did not create, changing branch protection, tagging a release, `git reset --hard` on a tree with uncommitted work.
 
 ## Red main
 You broke it: allow one fix attempt of about ten minutes; not green by then, **revert first** and fix afterwards on a branch. A revert is one command and restores everyone. Someone else broke it: report, do not pile commits on top. Never skip, quarantine or delete a failing test to get green; never push an empty commit to re-trigger a pipeline.

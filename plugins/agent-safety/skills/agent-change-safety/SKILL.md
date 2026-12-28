@@ -32,7 +32,7 @@ When unsure between two classes, take the higher.
 8. **Record** what was done, when, and how to undo it, in the change log, ticket or commit message.
 
 ## Always a human gate
-Production or shared infrastructure; deleting or overwriting data; creating, reading or rotating secrets; spending money or raising quotas; publishing anything public; changing access rules or roles; disabling a check, alert, backup or policy; force-push or history rewrite; installing software on the human's machine; running a downloaded script.
+Production or shared infrastructure; deleting or overwriting data; creating, reading or rotating secrets; spending money or raising quotas; publishing anything public; changing access rules or roles; disabling a check, alert, backup or policy; force-push or history rewrite (on main only to remove sensitive data after revocation); installing software on the human's machine; running a downloaded script.
 
 An emergency bypass of a gate is rare, raises an alarm and is audited soon after; the emergency path is the normal path turned up, not a second system, and it is practised. A second approver helps only if that person can really say no.
 

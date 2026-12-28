@@ -1,6 +1,6 @@
 ---
 name: secret-scanning-and-leaks
-description: "Detect secrets before they are committed, scan history and CI, and handle a leaked credential in the right order: revoke and rotate first, then clean history, then review use. Use when setting up Gitleaks or TruffleHog, when a key, token or password was pushed or pasted anywhere, or when auditing a repo for leaks. Not for secret storage design, workflow permissions (ci-cd-hardening) or general incident response."
+description: "Detect secrets before they are committed, scan history and CI, and handle a leaked credential in the right order: revoke and rotate first, then review use, then clean history. Use when setting up Gitleaks or TruffleHog, when a key, token or password was pushed or pasted anywhere, or when auditing a repo for leaks. Not for secret storage design, workflow permissions (ci-cd-hardening) or general incident response."
 license: Apache-2.0
 metadata:
   copyright: "Copyright 2026 TheUntale, https://github.com/theuntale/scriptless-devops-skills"
@@ -17,7 +17,7 @@ Outcome A: new secrets never reach the remote. Outcome B: when one does, the cre
 1. **Read-only check of what exists.** Is there a pre-commit config, a CI secret scan, push protection on the host? Is there an ignore file or allowlist, and does it hide whole directories?
 2. **Scan the working tree and full history once**, redacting output: `gitleaks git --redact` (older releases name these commands differently; check `gitleaks --help`) and `gitleaks dir --redact <path>`. Redaction keeps real values out of logs and chat.
 3. **Triage.** Real credential, test fixture, or example. Verified findings (TruffleHog `--results=verified` checks if the credential still works) get priority, but unverified is not harmless: the provider may be unsupported.
-4. **Save a baseline** of accepted old findings (`--report-path`, then `--baseline-path`) so CI blocks only new ones.
+4. **Save a baseline** of accepted old findings (`gitleaks git --redact --report-path <file>`, then `--baseline-path <file>`) so CI blocks only new ones. Review the report file before you commit it: it must hold no secret values. The CI scan that uses this baseline must pass `--redact` with the same setting: without it the redacted entries do not match and every old finding is reported as new (before v8.25.0 the redacted values themselves are compared, so the setting must be identical).
 5. **Add layers (mutating, after approval):** pre-commit hook for speed (it can be skipped locally, so it is not the control); CI scan of the pull request diff as the control; host push protection if available. Pin tool versions.
 6. **Reduce the need:** short-lived credentials (OIDC from CI), secret manager references, `.env` files in the ignore list with a committed example file holding fake values.
 

@@ -1,6 +1,6 @@
 ---
 name: postmortem-blameless
-description: "Write a blameless postmortem after an incident or failed task: timeline, impact, contributing causes, what worked, and one durable fix per lesson with an owner and date. Use after an incident is resolved, a bad release, or a repeated failure. Not for handling the live incident (incident-response) or for choosing targets (slo-error-budgets)."
+description: "Write a blameless postmortem after an incident or failed task: timeline, impact, contributing causes, what worked, and one durable fix per lesson with an owner and date. Use when an incident is resolved, a release went bad, or a failure repeats. Not for handling the live incident (incident-response) or for choosing targets (slo-error-budgets)."
 license: Apache-2.0
 metadata:
   copyright: "Copyright 2026 TheUntale, https://github.com/theuntale/scriptless-devops-skills"

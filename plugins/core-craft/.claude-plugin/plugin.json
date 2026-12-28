@@ -1,6 +1,6 @@
 {
   "name": "core-craft",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agent working habits: verification before done, systematic debugging, documentation and runbooks, change review",
   "author": {
     "name": "TheUntale"

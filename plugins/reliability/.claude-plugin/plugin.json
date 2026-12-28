@@ -1,6 +1,6 @@
 {
   "name": "reliability",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SLOs and error budgets, observability, incident response, blameless postmortems, backup and restore",
   "author": {
     "name": "TheUntale"

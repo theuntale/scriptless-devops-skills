@@ -1,6 +1,6 @@
 {
   "name": "cyber-defense",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OS hardening, endpoint and account security, phishing and takeover defense (defensive, own assets)",
   "author": {
     "name": "TheUntale"

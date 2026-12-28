@@ -1,6 +1,6 @@
 {
   "name": "agent-safety",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make an agent safe on infrastructure work: change risk classes and human gates, safe scripting, trunk flow",
   "author": {
     "name": "TheUntale"

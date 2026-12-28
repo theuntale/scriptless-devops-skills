@@ -24,8 +24,8 @@ Outcome: a small set of tests that find real problems early, with triage that ke
 
 ## Steps
 1. **Read-only inventory and data check.** Languages, lockfiles, Dockerfiles, IaC, whether a staging copy exists, current scanner output if any. Before the first run: dependency scanners send package names and versions to a vulnerability database unless an offline mode is used (OSV-Scanner has `--offline`, which needs a local database downloaded earlier), and Semgrep may talk to its registry or platform, so read its data-handling docs first; tell the owner if code is private.
-2. **Start with SCA and SAST.** They need no running system. Run once on the main branch and save the output as the baseline.
-3. **Prefer offline mode** for private code where the tool offers it.
+2. **Choose offline mode before the first run** for private code where the tool offers it.
+3. **Start with SCA and SAST.** They need no running system. Run once on the main branch and save the output as the baseline.
 4. **Triage every finding with the same four questions:** is the code reachable? is the input attacker-controlled? is there a fix or version bump? what is the impact if exploited? Write one line per decision: fix, accept with reason and expiry, or false positive with reason.
 5. **Rate severity for your system**, not only the tool's score: a critical in a dev-only dependency is lower than a medium on a public login route.
 6. **Add DAST against staging only**, with a baseline (passive) scan first; an active scan changes data and sends many requests, so it needs the owner's yes and a non-production target.

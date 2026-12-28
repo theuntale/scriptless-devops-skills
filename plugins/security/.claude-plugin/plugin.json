@@ -1,6 +1,6 @@
 {
   "name": "security",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DevSecOps and application security: pipeline checks, threat modeling, appsec testing, secret leaks, CI/CD hardening, incident response, agent and LLM security",
   "author": {
     "name": "TheUntale"

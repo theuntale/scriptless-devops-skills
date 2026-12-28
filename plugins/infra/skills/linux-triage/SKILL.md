@@ -16,7 +16,7 @@ Find the saturated or failing resource in minutes, with evidence, without changi
 ## Inputs to ask for
 Symptom and start time, what changed recently (deploy, update, new load), whether the host may be rebooted, whether you have root, and if it is production.
 
-## Steps (all read-only)
+## Steps (read-only first: the fixes in step 6 change the host)
 1. **Orient.** `uptime` (load against CPU count: `nproc`), `dmesg -T | tail -50` (OOM kills, disk or network errors, hardware faults), `journalctl -p err -b --no-pager | tail -50`.
 2. **Check each resource: utilisation, saturation, errors.**
    - CPU: `top -b -n1 | head -20` or `mpstat -P ALL 1 3`; high `%iowait` means look at disk, high `%steal` means a noisy neighbour on a virtual machine.

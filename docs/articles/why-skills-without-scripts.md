@@ -8,7 +8,7 @@ An AI coding agent already knows what `terraform apply` does. On infrastructure 
 
 Many skill collections include shell scripts, hooks and installers. To use them you run code you did not write, often with access to your credentials, your servers and your CI (automatic test runs). A skill is meant to make an agent safer, and asking for blind trust works against that.
 
-This repository takes the opposite position. Everything is Markdown (plain text pages), plus small JSON manifests and a `CITATION.cff` file that only list files or credit the author. There is nothing to execute, install or download. When a skill needs code, it tells the agent what a good script must do (dry-run by default, safe to run twice, no secrets in arguments, a rollback note) and tells you what to check before you run what the agent wrote. The code is generated for your stack, in your repository, and reviewed by you. You can verify the claim yourself: `git ls-files` lists only Markdown, `LICENSE` and manifests.
+This repository takes the opposite position. Everything is Markdown (plain text pages), plus small JSON manifests and a `CITATION.cff` file that only list files or credit the author. The repository holds nothing to execute, and installing a plugin only copies these text files. When a skill needs code, it tells the agent what a good script must do (dry-run by default, safe to run twice, no secrets in arguments, a rollback note) and tells you what to check before you run what the agent wrote. The code is generated for your stack, in your repository, and reviewed by you. You can verify the claim yourself: `git ls-files` lists only Markdown, `LICENSE` and manifests.
 
 ## Three ideas the skills repeat
 
@@ -40,7 +40,7 @@ Tool-specific claims carry a `Checked: YYYY-MM` date and point to official docum
 
 You tell the agent: "The deploy job is red, fix it and get it out."
 
-An agent without these habits may edit the workflow, re-run it until it turns green, and push a fix straight to the main branch. With the skills loaded, the intended behaviour is different:
+An agent without these habits may edit the workflow, re-run it until it turns green, and push the fix to the main branch without running the checks. With the skills loaded, the intended behaviour is different:
 - read the log tail,
 - list likely causes in order, each with a read-only check,
 - fix the cause instead of disabling the failing step,
@@ -51,7 +51,7 @@ This is the behaviour the instructions ask for. How closely a given model follow
 
 ## Try it safely
 
-1. Install one pack, for example `core-craft`, in a scratch branch of a repository you know.
+1. Install one pack, for example `core-craft`, with local scope in a repository you know (`claude plugin install core-craft@scriptless-devops-skills --scope local`); without it the plugin is active in every project of your user account.
 2. Ask the agent to use skills that only read: `systematic-debugging` on a known failing test, `review-checklist` on a recent merged change, `linux-triage` on a non-production host.
 3. Read what it did. Remove the pack if it does not help.
 

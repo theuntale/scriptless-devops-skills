@@ -18,10 +18,10 @@ Checked: 2026-12. Shell linters and analyzers (ShellCheck for Bash, PSScriptAnal
 5. **Quote and escape.** Arguments are lists, not concatenated strings. Never build a command line from untrusted text. Paths with spaces and non-ASCII must work; on Windows PowerShell 5.1 save script files as UTF-8 with BOM or keep them ASCII-only, and test with such a path.
 6. **No secrets in arguments or logs.** Read from environment or a secret manager; arguments show up in process lists and shell history.
 7. **Bounded blast radius.** Explicit target (account, host, directory), refuse empty variables (an empty path variable plus a recursive delete is the classic disaster), prefer move-to-archive over delete. An empty filter or list must never mean "all". Destructive automation has rate limits and sanity checks; an unused disk is not proof a machine is empty; a checker reports a mismatch and does not repair it itself; automation with admin power stops and hands over on any unsafe condition.
-11. **Scheduled and long jobs.** Prefer skipping a run to risking a double run. Put the scheduled time in the job name so a restart launches only what is missing. A hung long job is not killed without checkpoints. Adding workers does not rescue a late job. Export progress while running. Output is committed under a unique name.
 8. **Log and exit codes.** One line per action with timestamp; nonzero exit on any failure; summary at the end.
 9. **Downloads pinned** by version and checksum/commit; never pipe a download into a shell.
 10. **Rollback note** at the top: how to undo, or "cannot be undone: needs human approval".
+11. **Scheduled and long jobs.** Prefer skipping a run to risking a double run. Put the scheduled time in the job name so a restart launches only what is missing. A hung long job is not killed without checkpoints. Adding workers does not rescue a late job. Export progress while running. Output is committed under a unique name.
 
 ## Review checklist (for the agent's own script, before presenting it)
 Dry-run exists and was run? Every mutating line gated by it? Empty-variable guard on every delete/move? Target explicit? Secret-free? Second run harmless? Failure leaves a clear message and no half state? Linter output clean or explained?
