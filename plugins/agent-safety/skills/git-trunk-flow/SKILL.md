@@ -35,7 +35,7 @@ You broke it: allow one fix attempt of about ten minutes; not green by then, **r
 - A refactor is its own small commit, never mixed with a behaviour change. A step done by hand twice gets automated before the third time.
 - Unfinished work stays off the live path behind a switch read at run time, with an owner and a removal task; main stays releasable.
 - A saved or wire format is an interface: add fields with defaults, ship the data change before the code that needs it, version the format, and test migrations on saved old states at full size.
-- Every temporary workaround (retry, skip, disable) gets a tracking entry with a removal date. Retry only the one nondeterministic call, with a cap and a log line, never a whole test.
+- Every temporary workaround (retry, skip, disable) gets a tracking entry with a removal date. The same obstacle a second time: fix its cause or give it its own task, do not work around it again. Retry only the one nondeterministic call, with a cap and a log line, never a whole test.
 
 ## Secrets in history
 If a secret was committed, revoke and rotate it first, then clean history only with the human's yes. Removing the commit does not un-leak it.

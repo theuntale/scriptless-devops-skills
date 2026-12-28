@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `git-trunk-flow`: the same obstacle met twice is fixed at its cause, not worked around again.
+
 ## 1.0.1 (2026-12)
 
 Fixes after a review of 1.0.0. Versions of all seven plugins and `CITATION.cff` are 1.0.1. No new skills.
