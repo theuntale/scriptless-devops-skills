@@ -98,6 +98,10 @@ Further packs (platform and more skills) are planned and not part of this releas
 
 Good fit: one person or a very small team running several projects where agents do the work and the human decides. Poor fit: large organisations with review boards and compliance regimes; teams that need vendor-certification-level depth.
 
+## Related repositories
+
+[trunkline-harness](https://github.com/theuntale/trunkline-harness) describes a whole harness for working with coding agents (gate, task queue, CI rules, cost tracking) and ships its process skills. [trunkline-harness-inspector](https://github.com/theuntale/trunkline-harness-inspector) is a read-only review of an agent setup.
+
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md): the skill template, the quality bar and the review steps.
