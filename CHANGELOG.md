@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README opening names the tools and topics the skills cover.
 - README links the related repositories `trunkline-harness` and `trunkline-harness-inspector`.
 - `git-trunk-flow`: the same obstacle met twice is fixed at its cause, not worked around again.
 

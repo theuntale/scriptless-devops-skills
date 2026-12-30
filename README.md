@@ -1,8 +1,8 @@
-# scriptless-devops-skills
+# DevOps, SRE and security skills for AI agents, without scripts
 
 **DevOps, SRE and security skills for AI agents. No scripts, nothing to trust blindly.**
 
-A set of skills (`SKILL.md` files that a coding agent loads when a task matches) that give an agent the habits of a careful infrastructure engineer for pipelines, servers, reliability and security. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is no script to run: the repository contains nothing executable.** Installing it as a plugin only copies these text files. You can read the whole repo in an evening, then decide.
+Agent skills for CI/CD pipelines and GitHub Actions hardening, Kubernetes, Terraform and OpenTofu, Docker, Linux triage, incident response, SLOs, backups, threat modeling and secret leaks. Each is a `SKILL.md` file that Claude Code, or another coding agent that reads this format, loads when a task matches. It gives the agent the habits of a careful infrastructure engineer. Everything in this repository is Markdown, plus small manifests (JSON and `CITATION.cff`) that only list files or credit the author. **There is no script to run: the repository contains nothing executable.** Installing it as a plugin only copies these text files. You can read the whole repo in an evening, then decide.
 
 > Created by [Anatolii Zhloba](https://github.com/theuntale) ([LinkedIn](https://www.linkedin.com/in/theuntale)). Personal project, best effort, Apache-2.0. Not affiliated with any employer. Defensive security only.
 
@@ -34,7 +34,7 @@ You tell the agent: *"The deploy job is red, fix it and get it out."*
 
 This table describes the intended behaviour, not a measured result: there are no benchmarks yet.
 
-## Install in a minute
+## Install in Claude Code
 
 **Claude Code, as plugins** (each pack is one plugin):
 
@@ -50,7 +50,7 @@ This table describes the intended behaviour, not a measured result: there are no
 
 Then paste [`CLAUDE.snippet.md`](CLAUDE.snippet.md) into your own instruction file (`CLAUDE.md`, `AGENTS.md` or your tool's equivalent; ten rules for infrastructure work), and read [`docs/SAFETY.md`](docs/SAFETY.md) once. More: [`docs/USING.md`](docs/USING.md).
 
-## What is inside today
+## Skills included
 
 | Pack | Skill | Use it when |
 |---|---|---|
